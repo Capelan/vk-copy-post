@@ -1,23 +1,32 @@
 {
   "manifest_version": 3,
   "name": "[DNO_IT] VK Copy Post",
-  "version": "3.1.5",
-  "description": "Копирует посты ВК в HTML: значком 📋 после репоста или по клику на иконку расширения",
-  "permissions": ["activeTab", "storage", "clipboardWrite", "alarms", "notifications"],
-  "host_permissions": ["https://api.github.com/*"],
-  "options_page": "options.html",
+  "version": "3.3.0",
+  "description": "Копирование HTML публикаций VK из меню «три точки». Автоматически убирает хэштеги, ссылки 16 px.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite"
+  ],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["*://*.vk.com/*", "*://*.vk.ru/*"],
-      "js": ["parser.js", "content.js"],
+      "matches": [
+        "*://vk.com/*",
+        "*://*.vk.com/*",
+        "*://vk.ru/*",
+        "*://*.vk.ru/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
   "action": {
-    "default_title": "Скопировать первый пост",
+    "default_title": "Скопировать первый пост ВКонтакте в HTML",
     "default_icon": "icon.png"
   },
   "icons": {
