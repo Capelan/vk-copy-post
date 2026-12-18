@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "[DNO_IT] VK Copy Post",
-  "version": "3.3.0",
+  "version": "3.3.0b",
   "description": "Копирование HTML публикаций VK из меню «три точки». Автоматически убирает хэштеги, ссылки 16 px.",
   "permissions": [
     "activeTab",
